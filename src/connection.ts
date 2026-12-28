@@ -57,6 +57,9 @@ export default class ElmerConnectionImpl implements ElmerConnection {
     };
 
     this.socketOptions = {
+      // otherwise TCP holds back small packets (Nagle's algorithm), so a consumer that publishes and then acks
+      // can wait 40ms per message
+      noDelay: true,
       ...socketOptions,
       clientProperties: {
         ...(socketOptions?.clientProperties as Record<string, unknown>),
