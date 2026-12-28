@@ -116,7 +116,7 @@ export type ExclusiveConsumeOptions = ConsumeOptions & {
 
   /**
    * Options when asserting the queue given by queueName.
-   * Default: non-durable, non-exclusive, no auto-delete
+   * Default: durable, non-exclusive, no auto-delete
    */
   queueOptions?: Options.AssertQueue;
 };

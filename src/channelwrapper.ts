@@ -172,7 +172,8 @@ export default class ChannelWrapper {
       // named queue, outlives its consumers until it expires
       queue = options.queueName;
       await this.channel.assertQueue(queue, {
-        durable: false,
+        // RabbitMQ 4.3+ refuses non-durable queues which are not exclusive
+        durable: true,
         exclusive: false,
         autoDelete: false,
         ...options.queueOptions,
